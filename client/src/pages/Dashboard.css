@@ -1,0 +1,220 @@
+/* Dashboard.css */
+
+.dashboard-page-wrapper {
+  position: relative;
+  min-height: calc(100vh - 70px);
+  padding: 40px 20px;
+  font-family: var(--font-main);
+  color: var(--ink-2);
+}
+
+.dashboard-page-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: -14% -8% auto;
+  height: 360px;
+  background:
+    radial-gradient(circle at 22% 32%, rgba(37, 99, 235, 0.18), transparent 58%),
+    radial-gradient(circle at 78% 15%, rgba(13, 148, 136, 0.16), transparent 54%);
+  pointer-events: none;
+}
+
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.dashboard-header h1 {
+  color: var(--ink-1);
+  font-size: 2.5rem;
+  margin: 0 0 10px 0;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.dashboard-header p {
+  color: var(--ink-3);
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.live-status-chip {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.booking-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-soft);
+}
+
+.booking-duration-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.booking-duration-box label {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.booking-duration-box select {
+  border: 1px solid #c7d6ee;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-family: var(--font-main);
+  color: var(--ink-1);
+  background: #f8fbff;
+}
+
+.availability-pill {
+  background: #ecfeff;
+  color: #155e75;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  border: 1px solid #a5f3fc;
+}
+
+.refresh-btn {
+  border: 1px solid #c7d6ee;
+  background: #f8fbff;
+  color: var(--ink-2);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.refresh-btn:hover {
+  background: #edf4ff;
+}
+
+.refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* --- PARKING AREA CARDS --- */
+.parking-lot-card {
+  background: rgba(255, 255, 255, 0.92);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--line);
+  margin-bottom: 40px;
+}
+
+.lot-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #e8f0fc;
+  padding-bottom: 15px;
+  margin-bottom: 25px;
+}
+
+.lot-header h2 {
+  margin: 0;
+  color: var(--ink-1);
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lot-location {
+  color: var(--ink-3);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* --- PARKING SLOTS GRID --- */
+.slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 15px;
+}
+
+.slot-btn {
+  padding: 20px 10px;
+  border-radius: 12px;
+  font-family: var(--font-main);
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-align: center;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+/* Available Slot Styling */
+.slot-available {
+  background-color: #ecfdf5;
+  color: #059669;
+  border: 2px solid #34d399;
+  cursor: pointer;
+}
+
+.slot-available:hover {
+  background-color: #10b981;
+  color: white;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3);
+  border-color: #10b981;
+}
+
+/* Occupied Slot Styling */
+.slot-occupied {
+  background-color: #fef2f2;
+  color: #dc2626;
+  border: 2px solid #fca5a5;
+  cursor: not-allowed;
+  opacity: 0.76;
+}
+
+.slot-icon {
+  font-size: 1.5rem;
+}
+
+@media (max-width: 780px) {
+  .booking-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .booking-duration-box {
+    justify-content: space-between;
+  }
+
+  .availability-pill {
+    text-align: center;
+  }
+}

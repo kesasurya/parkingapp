@@ -1,0 +1,199 @@
+/* MyBookings.css */
+
+.bookings-page-wrapper {
+  position: relative;
+  min-height: calc(100vh - 70px);
+  padding: 40px 20px;
+  font-family: var(--font-main);
+  color: var(--ink-2);
+}
+
+.bookings-page-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: -12% -8% auto;
+  height: 340px;
+  background:
+    radial-gradient(circle at 20% 34%, rgba(37, 99, 235, 0.18), transparent 58%),
+    radial-gradient(circle at 76% 10%, rgba(13, 148, 136, 0.16), transparent 52%);
+  pointer-events: none;
+}
+
+.bookings-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.bookings-title {
+  text-align: center;
+  color: var(--ink-1);
+  font-size: 2.5rem;
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.booking-filters {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.filter-btn {
+  border: 1px solid #c7d6ee;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-btn:hover {
+  background: #edf4ff;
+}
+
+.filter-active {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: white;
+  border-color: #2563eb;
+}
+
+.empty-state {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 50px 20px;
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--line);
+}
+
+.empty-state h3 {
+  color: var(--ink-1);
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.empty-state p {
+  color: var(--ink-3);
+  margin-bottom: 20px;
+}
+
+.book-now-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: white;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.book-now-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* --- BOOKING TICKETS GRID --- */
+.bookings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+.booking-ticket {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--line);
+  border-left: 6px solid #10b981; /* Green edge to look like an active ticket */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.booking-ticket:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 24px 38px -28px rgba(15, 23, 42, 0.8);
+}
+
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #e8f0fc;
+  padding-bottom: 15px;
+}
+
+.ticket-header h3 {
+  margin: 0;
+  color: var(--ink-1);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.status-badge {
+  background-color: #dcfce7;
+  color: #166534;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.status-cancelled {
+  background-color: #fef2f2;
+  color: #991b1b;
+}
+
+.ticket-body {
+  margin-bottom: 20px;
+}
+
+.ticket-detail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: var(--ink-3);
+  font-size: 0.95rem;
+}
+
+.ticket-detail strong {
+  color: var(--ink-1);
+}
+
+.cancel-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #fff1f2;
+  color: #be123c;
+  border: 1px solid #fecdd3;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  font-family: var(--font-main);
+  transition: all 0.2s ease;
+}
+
+.cancel-btn:hover {
+  background-color: #e11d48;
+  color: white;
+}
+
+@media (max-width: 640px) {
+  .booking-filters {
+    flex-wrap: wrap;
+  }
+}

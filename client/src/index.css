@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap');
+
+:root {
+  --surface-0: #f3f8ff;
+  --surface-1: #ffffff;
+  --surface-2: #eef4ff;
+  --ink-1: #0b1220;
+  --ink-2: #243046;
+  --ink-3: #5b6b82;
+  --line: #d2e2fb;
+  --brand: #0d9488;
+  --brand-2: #2563eb;
+  --danger: #dc2626;
+  --success: #166534;
+  --radius-xl: 20px;
+  --radius-md: 12px;
+  --shadow-soft: 0 18px 40px -28px rgba(15, 23, 42, 0.5);
+  --shadow-lift: 0 28px 60px -34px rgba(37, 99, 235, 0.42);
+  --font-main: 'Manrope', 'Segoe UI', sans-serif;
+  --font-display: 'Sora', 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--ink-2);
+  background:
+    radial-gradient(circle at 5% 10%, rgba(37, 99, 235, 0.13), transparent 34%),
+    radial-gradient(circle at 95% 1%, rgba(13, 148, 136, 0.12), transparent 30%),
+    linear-gradient(180deg, #f8fbff 0%, #f2f7ff 100%),
+    var(--surface-0);
+  line-height: 1.45;
+}
+
+#root {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--ink-1);
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  color: var(--ink-2);
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.45);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.2);
+  color: #0b1220;
+}
+
+[class$='-page-wrapper'],
+.notifications-wrapper,
+.audit-wrapper,
+.home-page-wrapper,
+.features-page-wrapper,
+.support-page-wrapper {
+  animation: pageFade 0.25s ease;
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-card,
+.register-card,
+.parking-lot-card,
+.booking-ticket,
+.section-card,
+.vehicle-card,
+.notification-card,
+.audit-card,
+.feature-card,
+.support-card,
+.home-highlights article {
+  box-shadow: var(--shadow-soft);
+}
+
+.dashboard-header h1,
+.bookings-title,
+.admin-title,
+.vehicles-title,
+.notifications-header h1,
+.audit-container h1 {
+  background: linear-gradient(90deg, #0f172a 0%, #1d4ed8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.login-btn,
+.register-btn,
+.vehicle-btn,
+.btn-primary,
+.home-btn-primary {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.login-btn:hover,
+.register-btn:hover,
+.vehicle-btn:hover,
+.btn-primary:hover,
+.home-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -16px rgba(30, 64, 175, 0.65);
+}
+
+@media (max-width: 640px) {
+  .login-card,
+  .register-card,
+  .section-card,
+  .booking-ticket,
+  .parking-lot-card {
+    border-radius: 14px;
+    padding: 20px;
+  }
+}

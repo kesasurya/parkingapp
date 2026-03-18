@@ -1,0 +1,120 @@
+/* Navbar.css */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px clamp(14px, 3vw, 34px);
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.92) 0%, rgba(245, 250, 255, 0.92) 100%);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 14px 34px -28px rgba(15, 23, 42, 0.65);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-main);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--ink-1);
+  text-decoration: none;
+  letter-spacing: -0.03em;
+}
+
+.nav-links-container {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.nav-link {
+  color: var(--ink-3);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 6px 8px;
+  border-radius: 8px;
+  transition: color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--brand-2);
+  background-color: rgba(37, 99, 235, 0.08);
+  transform: translateY(-1px);
+}
+
+.nav-link-admin {
+  color: #c2410c;
+  background-color: #fff1d6;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #fed7aa;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.nav-link-admin:hover {
+  background-color: #fed7aa;
+  color: #9a3412;
+}
+
+.nav-logout-btn {
+  padding: 8px 14px;
+  background-color: #fff1f2;
+  color: #be123c;
+  border: 1px solid #fecdd3;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.nav-logout-btn:hover {
+  background-color: #e11d48;
+  color: white;
+}
+
+.nav-login-btn {
+  padding: 8px 14px;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.nav-login-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 24px -18px rgba(29, 78, 216, 0.85);
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  .nav-links-container {
+    width: 100%;
+    gap: 10px;
+    justify-content: flex-start;
+  }
+}
